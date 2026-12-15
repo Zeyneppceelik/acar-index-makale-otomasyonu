@@ -331,7 +331,7 @@ Bir deneme çalıştırmasında iki dergiden (*19 Mayıs Sosyal Bilimler Dergisi
 
 ### Veritabanı
 
-`akademik_kunye` tablosundan ilk kayıtlar. Başlıkların başındaki `[PDF]` ifadesi sekme başlığından geldiği gibi kaydedilmiştir (bkz. [Bilinen Sınırlamalar](#bilinen-sınırlamalar)).
+`akademik_kunye` tablosundan ilk kayıtlar.
 
 ![akademik_kunye.db](docs/veritabani.png)
 
@@ -376,14 +376,15 @@ Her makaleden sonra açılan ek sekmeler kapatılıp ana sekmeye dönülür.
 
 ## Bilinen Sınırlamalar
 
-- **Sabit Chrome sürümü:** `main.py` içinde `version_main=150` olarak yazılıdır; farklı sürümlerde elle güncellenmesi gerekir.
-- **Başlık biçimi:** Başlık sekme adından alındığı için kayıtlarda `[PDF] ... | [PDF]` gibi ekler kalabiliyor.
-- **Eksik alanlar:** DOI ve özet her sayfada bulunamıyor. Deneme verisinde 146 kaydın 116'sında DOI, 107'sinde özet `Bulunamadı` olarak kaldı. Yedek düzenli ifade bazen özet yerine sayfadaki başka bir metni yakalayabiliyor.
-- **PDF eşleştirme:** PDF'ler sitenin verdiği adla (`acarindex-<rastgele-kod>.pdf`) kaydedilir ve veritabanındaki kayıtla eşleştirilmez. Aynı dosya bazen ikinci kez indirilip `(1)` ekiyle kaydediliyor.
-- **İndirme doğrulaması:** `Başarılı` durumu, dosyanın diske tamamen indiğini kontrol etmeden, indirme bağlantısına gidildiğinde veya butona tıklandığında verilir.
-- **Mola sayacı:** 15 saniyelik mola, atlanan makaleler dahil sıra numarası 10'un katı olan makale işlenirken tetiklenir.
-- **Site yapısına bağımlılık:** Seçiciler Acarindex'in mevcut sayfa yapısına göre yazılmıştır.
-- **Test yok:** Projede otomatik test bulunmamaktadır.
+Projenin mevcut sürümünde geliştirilmesi gereken bazı noktalar bulunmaktadır:
+
+- **Tarayıcı sürümü:** Chrome sürümü `main.py` içinde sabit olarak tanımlıdır; farklı bir sürümde çalıştırılırken bu değerin güncellenmesi gerekir.
+- **Künye ayrıştırma:** Başlıklar sekme adından alındığı için bazı kayıtlarda ek ifadeler kalabilmektedir. DOI ve özet bilgisi her makale sayfasında bulunamayabilmektedir.
+- **PDF–kayıt eşleştirmesi:** İndirilen PDF dosyaları henüz veritabanındaki kayıtlarla ilişkilendirilmemektedir.
+- **İndirme doğrulaması:** `Başarılı` durumu indirme başlatıldığında atanmakta, dosyanın tamamen indiği ayrıca kontrol edilmemektedir.
+- **Site yapısına bağımlılık:** Seçiciler Acarindex'in mevcut sayfa yapısına göre yazılmıştır; site yapısı değişirse güncellenmeleri gerekir.
+
+Bu sınırlamalar projenin mevcut geliştirme aşamasını yansıtmaktadır. İlerleyen sürümlerde künye ayrıştırmanın iyileştirilmesi, PDF dosyalarının kayıtlarla eşleştirilmesi ve tarayıcı yapılandırmasının otomatikleştirilmesi hedeflenmektedir.
 
 ## Gelecekteki Geliştirmeler
 
