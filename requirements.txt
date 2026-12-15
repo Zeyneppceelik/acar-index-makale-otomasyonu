@@ -1,0 +1,2 @@
+selenium>=4.10
+undetected-chromedriver>=3.5
