@@ -8,7 +8,7 @@ INDIRME_KLASORU = os.environ.get(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "PDF"),
 )
 os.makedirs(INDIRME_KLASORU, exist_ok=True)
-DB_YOLU = os.path.join(INDIRME_KLASORU, "hissel.db")
+DB_YOLU = os.path.join(INDIRME_KLASORU, "akademik_kunye.db")
 
 def chrome_ayarlarini_al():
     # undetected-chromedriver için özel ayarlar

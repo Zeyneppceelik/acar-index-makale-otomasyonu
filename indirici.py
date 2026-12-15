@@ -287,6 +287,6 @@ def makaleleri_indir(tarayici, linkler):
         try:
             veriler = (baslik, yazarlar, yil, dergi, doi, issn, cilt_sayi_sayfa, ozet, anahtar_kelimeler, link, islem_durumu)
             makale_kaydet(veriler)
-            # log_bilgi(f"Makale '{baslik}' verileri başarıyla ayıklandı ve hissel.db veritabanına işlendi! Durum: {islem_durumu}")
+            # log_bilgi(f"Makale '{baslik}' verileri başarıyla ayıklandı ve veritabanına işlendi! Durum: {islem_durumu}")
         except Exception as db_err:
             log_hata(f"Veritabanına kayıt sırasında hata oluştu! Makale: {baslik}", str(db_err))
