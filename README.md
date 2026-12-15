@@ -31,9 +31,6 @@ Acarindex'teki akademik dergileri arşivleriyle birlikte tarayan, her makalenin 
 - [Ekran Görüntüleri](#ekran-görüntüleri)
 - [Hata Yönetimi ve Tekrar Kontrolü](#hata-yönetimi-ve-tekrar-kontrolü)
 - [Bilinen Sınırlamalar](#bilinen-sınırlamalar)
-- [Gelecekteki Geliştirmeler](#gelecekteki-geliştirmeler)
-- [Katkıda Bulunma](#katkıda-bulunma)
-- [Lisans](#lisans)
 
 ---
 
@@ -379,37 +376,8 @@ Her makaleden sonra açılan ek sekmeler kapatılıp ana sekmeye dönülür.
 Projenin mevcut sürümünde geliştirilmesi gereken bazı noktalar bulunmaktadır:
 
 - **Tarayıcı sürümü:** Chrome sürümü `main.py` içinde sabit olarak tanımlıdır; farklı bir sürümde çalıştırılırken bu değerin güncellenmesi gerekir.
-- **Künye ayrıştırma:** Başlıklar sekme adından alındığı için bazı kayıtlarda ek ifadeler kalabilmektedir. DOI ve özet bilgisi her makale sayfasında bulunamayabilmektedir.
-- **PDF–kayıt eşleştirmesi:** İndirilen PDF dosyaları henüz veritabanındaki kayıtlarla ilişkilendirilmemektedir.
 - **İndirme doğrulaması:** `Başarılı` durumu indirme başlatıldığında atanmakta, dosyanın tamamen indiği ayrıca kontrol edilmemektedir.
 - **Site yapısına bağımlılık:** Seçiciler Acarindex'in mevcut sayfa yapısına göre yazılmıştır; site yapısı değişirse güncellenmeleri gerekir.
 
-Bu sınırlamalar projenin mevcut geliştirme aşamasını yansıtmaktadır. İlerleyen sürümlerde künye ayrıştırmanın iyileştirilmesi, PDF dosyalarının kayıtlarla eşleştirilmesi ve tarayıcı yapılandırmasının otomatikleştirilmesi hedeflenmektedir.
+Bu sınırlamalar projenin mevcut geliştirme aşamasını yansıtmaktadır. 
 
-## Gelecekteki Geliştirmeler
-
-Aşağıdakiler henüz projede **bulunmayan**, eklenmesi planlanabilecek özelliklerdir:
-
-- Chrome sürümünün otomatik algılanması
-- İndirilen PDF'lerin veritabanındaki kayıtlarla eşleştirilmesi (dosya adı sütunu)
-- Belirli dergilerin veya yıl aralığının komut satırı argümanlarıyla seçilebilmesi
-- `Başarısız` kayıtların ayrı bir komutla yeniden denenmesi
-- Sonuçların CSV ve Excel olarak dışa aktarılması
-- Ayrıştırma fonksiyonları için otomatik testler
-
-## Katkıda Bulunma
-
-Katkılara açığım. Bir hata bulursanız veya öneriniz varsa [Issues](../../issues) bölümünden bildirebilirsiniz.
-
-1. Depoyu fork'layın.
-2. Yeni bir dal oluşturun: `git checkout -b ozellik/yeni-ozellik`
-3. Değişikliklerinizi açıklayıcı mesajlarla commit'leyin.
-4. Dalınızı gönderip bir Pull Request açın.
-
-## Lisans
-
-Bu depoda henüz bir lisans dosyası bulunmamaktadır. Lisans eklenene kadar tüm hakları saklıdır.
-
----
-
-> Program sitenin yükünü artırmamak için bekleme süreleriyle çalışacak şekilde tasarlanmıştır. Kullanırken hedef sitenin kullanım koşullarına uyulmalıdır.
