@@ -7,7 +7,7 @@ Acarindex'teki akademik dergileri arşivleriyle birlikte tarayan, her makalenin 
 ![SQLite](https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite&logoColor=white)
 
 <p align="center">
-  <img src="docs/veritabani.png" alt="hissel.db içindeki akademik_kunye tablosu" width="100%">
+  <img src="docs/veritabani.png" alt="akademik_kunye.db içindeki akademik_kunye tablosu" width="100%">
   <br>
   <sub>Bir deneme çalıştırmasında oluşan veritabanından ilk kayıtlar</sub>
 </p>
@@ -92,7 +92,7 @@ flowchart LR
     end
 
     subgraph ciktilar["Çıktılar"]
-        DB[(hissel.db)]
+        DB[(akademik_kunye.db)]
         P[/PDF klasörü/]
         G[/acar_sistem.log/]
     end
@@ -167,7 +167,7 @@ flowchart TD
 ## Proje Klasör Yapısı
 
 ```text
-acar-index-makale-otomasyonu/
+acarindex-article-scraper/
 ├── main.py              # Giriş noktası ve ana akış
 ├── ayarlar.py           # İndirme klasörü, veritabanı yolu, Chrome tercihleri
 ├── crawler.py           # Dergi listesi ve arşiv taraması
@@ -197,8 +197,8 @@ acar-index-makale-otomasyonu/
 **1. Depoyu klonlayın**
 
 ```bash
-git clone https://github.com/Zeyneppceelik/acar-index-makale-otomasyonu.git
-cd acar-index-makale-otomasyonu
+git clone https://github.com/Zeyneppceelik/acarindex-article-scraper.git
+cd acarindex-article-scraper
 ```
 
 **2. Sanal ortam oluşturun (önerilir)**
@@ -241,7 +241,7 @@ Program dergi listesinden başlar ve tüm dergileri sırayla işler. Bir doğrul
 
 ### İndirme klasörünü değiştirme
 
-PDF'ler ve `hissel.db` varsayılan olarak proje içindeki `PDF/` klasörüne kaydedilir. Farklı bir klasör için `ACAR_INDIRME_KLASORU` ortam değişkenini kullanın:
+PDF'ler ve `akademik_kunye.db` varsayılan olarak proje içindeki `PDF/` klasörüne kaydedilir. Farklı bir klasör için `ACAR_INDIRME_KLASORU` ortam değişkenini kullanın:
 
 ```powershell
 # Windows (PowerShell)
@@ -290,7 +290,7 @@ Dergi taraması aşamasındaki mesajlar (`Dergi Listesi Sayfa 1 taranıyor...`, 
 
 ## Veritabanı Şeması
 
-Kayıtlar `hissel.db` içindeki `akademik_kunye` tablosunda tutulur.
+Kayıtlar `akademik_kunye.db` içindeki `akademik_kunye` tablosunda tutulur.
 
 | Sütun | Tür | Açıklama |
 |---|---|---|
@@ -316,7 +316,7 @@ Bulunamayan alanlar `Bulunamadı` değeriyle, bulunamayan yıl ise `0` olarak ka
 | Çıktı | Konum | Ne işe yarar |
 |---|---|---|
 | Makale PDF'leri | `PDF/` (veya `ACAR_INDIRME_KLASORU`) | Makalelerin tam metinleri; metin madenciliği gibi sonraki analizlerde kullanılabilir. |
-| `hissel.db` | İndirme klasörü | Künye bilgileri ve işlem durumları; SQL ile sorgulanabilir ve tekrar kontrolü için kullanılır. |
+| `akademik_kunye.db` | İndirme klasörü | Künye bilgileri ve işlem durumları; SQL ile sorgulanabilir ve tekrar kontrolü için kullanılır. |
 | `acar_sistem.log` | Proje klasörü | İndirme sürecinin zaman damgalı kaydı; hangi makalenin atlandığı, hangi uyarının neden verildiği buradan izlenir. |
 
 Bir deneme çalıştırmasında iki dergiden (*19 Mayıs Sosyal Bilimler Dergisi* ve *21. Yüzyılda Fen ve Teknik*) 146 makale `Başarılı` olarak kaydedildi ve 146 PDF indirildi. Bu çıktılar depoya dahil değildir.
@@ -333,13 +333,11 @@ Bir deneme çalıştırmasında iki dergiden (*19 Mayıs Sosyal Bilimler Dergisi
 
 `akademik_kunye` tablosundan ilk kayıtlar. Başlıkların başındaki `[PDF]` ifadesi sekme başlığından geldiği gibi kaydedilmiştir (bkz. [Bilinen Sınırlamalar](#bilinen-sınırlamalar)).
 
-![hissel.db](docs/veritabani.png)
+![akademik_kunye.db](docs/veritabani.png)
 
 ### İndirilen PDF'ler
 
 ![PDF klasörü](docs/pdf-klasoru.png)
-
-> **Eklenecek:** Programın çalışırken açtığı Chrome penceresinin ve konsol çıktısının ekran görüntüsü henüz yok. Eklendiğinde `docs/` klasörüne konup bu bölüme bağlanabilir.
 
 ## Hata Yönetimi ve Tekrar Kontrolü
 
